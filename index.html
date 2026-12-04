@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ботаника Jägermeister — травы и специи</title>
+<style>
+:root{--bg:#101711;--panel:#1b281e;--panel2:#243328;--gold:#d8b45b;--cream:#f3efdf;--muted:#b9c3b4;--line:#3a4b3d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#243729 0,#101711 58%);color:var(--cream);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:58px 22px 42px;text-align:center;border-bottom:1px solid var(--line)}
+.kicker{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.04;margin:12px auto;max-width:900px}
+header p{max-width:720px;margin:18px auto;color:var(--muted)}
+.wrap{max-width:1100px;margin:auto;padding:28px 20px 70px}
+.notice{background:#332b18;border:1px solid #6c592c;border-radius:14px;padding:15px 18px;color:#f4e4b7;margin-bottom:24px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+input,select{background:var(--panel);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit}
+input{flex:1;min-width:220px}select{min-width:190px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:19px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#9b8244}
+.tag{display:inline-block;color:#201b0d;background:var(--gold);border-radius:30px;padding:2px 10px;font-size:.75rem;font-weight:700}
+.card h2{font: bold 1.45rem Georgia,serif;margin:12px 0 5px}
+.latin{color:var(--muted);font-style:italic;font-size:.9rem}
+.card p{margin:10px 0;color:#e3e7dc}
+.card small{color:var(--muted)}
+.section{margin-top:42px}.section h2{font:2rem Georgia,serif;color:var(--gold)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.panel{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:.88rem}
+a{color:var(--gold)}
+.empty{display:none;color:var(--muted);padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">Справочник растений и специй</div>
+<h1>Ботаника за вкусом Jägermeister</h1>
+<p>Знакомство с растениями, которые связывают с травяным ликёром: их ароматом, традиционным применением и тем, что действительно известно об их свойствах.</p>
+</header>
+<main class="wrap">
+<div class="notice"><b>Важно о рецепте:</b> Jägermeister заявляет о смеси из 56 растительных ингредиентов, но полный состав и точные пропорции держатся в секрете. Поэтому карточки ниже — известные и часто упоминаемые ботанические компоненты, а не подтверждённый полный список рецепта.</div>
+<div class="controls">
+<input id="search" type="search" placeholder="Найти растение или свойство…">
+<select id="category"><option value="all">Все группы</option><option value="spice">Пряности</option><option value="root">Корни и корневища</option><option value="herb">Травы и цветы</option><option value="fruit">Плоды и кожура</option></select>
+</div>
+<div class="grid" id="grid">
+<article class="card" data-cat="spice" data-search="анис звездчатый бадьян аромат пищеварение"><span class="tag">Пряность</span><h2>Бадьян</h2><div class="latin">Illicium verum</div><p>Даёт сладкий, лакрично-пряный аромат с оттенком солодки. Традиционно использовался в пряных настоях.</p><small>Свойства: ароматическое сырьё; убедительных данных о лечебном эффекте обычных пищевых количеств мало.</small></article>
+<article class="card" data-cat="spice" data-search="корица коричник согревающий аромат"><span class="tag">Пряность</span><h2>Корица</h2><div class="latin">Cinnamomum verum / C. cassia</div><p>Тёплый сладковатый аромат, который часто встречается в пряных смесях и напитках.</p><small>Свойства: содержит ароматические соединения; не является доказанным средством лечения заболеваний. Кассия содержит кумарин.</small></article>
+<article class="card" data-cat="root" data-search="имбирь корень пряный тошнота пищеварение"><span class="tag">Корневище</span><h2>Имбирь</h2><div class="latin">Zingiber officinale</div><p>Острый, свежий и слегка цитрусовый профиль. Используется в кухнях и традиционных напитках.</p><small>Свойства: есть клинические данные о возможном облегчении некоторых видов тошноты; эффект зависит от дозы и ситуации.</small></article>
+<article class="card" data-cat="spice" data-search="кардамон семена пряность аромат"><span class="tag">Пряность</span><h2>Кардамон</h2><div class="latin">Elettaria cardamomum</div><p>Эфирный, сладковато-камфорный аромат с цитрусовыми нотами.</p><small>Свойства: применяется прежде всего как специя; лечебные эффекты у людей изучены ограниченно.</small></article>
+<article class="card" data-cat="fruit" data-search="цедра апельсин цитрус кожура аромат"><span class="tag">Кожура плодов</span><h2>Апельсиновая цедра</h2><div class="latin">Citrus × sinensis</div><p>Даёт яркий цитрусовый запах благодаря эфирным маслам, в том числе лимонену.</p><small>Свойства: источник ароматических веществ; сама по себе не «очищает организм» и не лечит болезни.</small></article>
+<article class="card" data-cat="root" data-search="солодка лакрица корень сладкий глицирризин"><span class="tag">Корень</span><h2>Солодка (лакрица)</h2><div class="latin">Glycyrrhiza glabra</div><p>Сладкий, глубокий вкус и узнаваемая лакричная нота.</p><small>Свойства и предостережение: глицирризин может повышать давление и снижать уровень калия; большие количества опасны, особенно при регулярном употреблении.</small></article>
+<article class="card" data-cat="herb" data-search="шафран цветы рыльца аромат специя"><span class="tag">Цветки</span><h2>Шафран</h2><div class="latin">Crocus sativus</div><p>Тонкий цветочно-медовый, слегка горьковатый аромат; получают из рылец цветка.</p><small>Свойства: пищевой ингредиент; исследования возможных эффектов добавок не означают, что напиток обладает лечебным действием.</small></article>
+<article class="card" data-cat="herb" data-search="ромашка цветы трава традиционное применение"><span class="tag">Цветки</span><h2>Ромашка</h2><div class="latin">Matricaria chamomilla</div><p>Мягкий цветочный аромат с яблочными оттенками; известна как компонент травяных сборов.</p><small>Свойства: традиционно используется в настоях; возможна аллергия, особенно при чувствительности к сложноцветным.</small></article>
+<article class="card" data-cat="herb" data-search="лаванда цветы аромат успокаивающий"><span class="tag">Цветки</span><h2>Лаванда</h2><div class="latin">Lavandula angustifolia</div><p>Выраженный цветочный, свежий аромат. Используется в парфюмерии, кулинарии и ароматических смесях.</p><small>Свойства: ароматическое растение; запах не следует считать лечением тревоги или нарушений сна.</small></article>
+<article class="card" data-cat="herb" data-search="шалфей листья трава терпкий аромат"><span class="tag">Листья</span><h2>Шалфей</h2><div class="latin">Salvia officinalis</div><p>Сухой травяной аромат с камфорными и слегка горькими оттенками.</p><small>Свойства: традиционно применяется в кулинарии и настоях; концентрированные эфирные масла не предназначены для самостоятельного приёма.</small></article>
+<article class="card" data-cat="spice" data-search="гвоздика бутоны пряность эвгенол"><span class="tag">Пряность</span><h2>Гвоздика</h2><div class="latin">Syzygium aromaticum</div><p>Интенсивный тёплый аромат; ключевой компонент запаха — эвгенол.</p><small>Свойства: используется как специя; концентрированное гвоздичное масло может быть токсичным при проглатывании.</small></article>
+<article class="card" data-cat="root" data-search="дягиль ангелика корень пряный аромат"><span class="tag">Корень</span><h2>Дягиль (ангелика)</h2><div class="latin">Angelica archangelica</div><p>Землистый, пряный и слегка мускусный аромат; корень применяют в традиционных горьких настойках.</p><small>Свойства: исторически использовался как ароматическое и горькое сырьё; доказательств лечебной пользы недостаточно.</small></article>
+</div>
+<p class="empty" id="empty">Ничего не найдено. Попробуйте другое название.</p>
+<section class="section">
+<h2>Как читать сведения о «полезных свойствах»</h2>
+<div class="two">
+<div class="panel"><h3>Традиционное применение</h3><p>Описывает, как растение использовали в народной медицине или кулинарии. Это не доказывает эффективность.</p></div>
+<div class="panel"><h3>Научные данные</h3><p>Результаты исследований отдельных экстрактов или доз нельзя автоматически переносить на настойку или ликёр.</p></div>
+<div class="panel"><h3>Аромат — не лекарство</h3><p>Растительные компоненты формируют вкус и запах. Наличие трав в алкогольном напитке не делает его полезным для здоровья.</p></div>
+<div class="panel"><h3>Безопасность</h3><p>Некоторые растения взаимодействуют с лекарствами или опасны в концентрированном виде. Не используйте ликёр или домашние настойки для самолечения.</p></div>
+</div>
+</section>
+<section class="section">
+<h2>О самом напитке</h2>
+<div class="panel"><p>По информации производителя, рецепт включает 56 натуральных ингредиентов растительного происхождения. Сырьё измельчают, выдерживают в водно-спиртовой смеси, затем экстракты смешивают и выдерживают. Полный перечень ингредиентов не опубликован, поэтому точное соответствие каждого растения рецептуре проверить нельзя.</p><p><b>Важно:</b> Jägermeister — алкогольный напиток. Алкоголь несёт риски для здоровья; этот справочник носит ботанический и образовательный характер, а не рекомендует употребление.</p></div>
+</section>
+<section class="section">
+<h2>Где проверить информацию</h2>
+<ul>
+<li><a href="https://www.jagermeister.com/" target="_blank" rel="noopener">Официальный сайт Jägermeister</a> — сведения производителя о напитке и его составе в общих чертах.</li>
+<li><a href="https://www.nccih.nih.gov/health" target="_blank" rel="noopener">NCCIH</a> — обзоры научных данных и безопасности растительных средств.</li>
+<li><a href="https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products" target="_blank" rel="noopener">Европейское агентство лекарственных средств</a> — монографии и оценка растительного лекарственного сырья.</li>
+</ul>
+</section>
+</main>
+<footer>Учебный ботанический справочник · Состав рецепта не раскрыт полностью · Не является медицинской рекомендацией</footer>
+<script>
+const search=document.getElementById('search'), category=document.getElementById('category');
+const cards=[...document.querySelectorAll('.card')], empty=document.getElementById('empty');
+function filter(){const q=search.value.toLowerCase().trim(), c=category.value;let n=0;cards.forEach(card=>{const ok=(c==='all'||card.dataset.cat===c)&&(!q||card.dataset.search.includes(q)||card.innerText.toLowerCase().includes(q));card.style.display=ok?'block':'none';if(ok)n++});empty.style.display=n?'none':'block'}
+search.addEventListener('input',filter);category.addEventListener('change',filter);
+</script>
+</body></html>
